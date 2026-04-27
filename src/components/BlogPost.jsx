@@ -4,12 +4,6 @@ import { Link } from "react-router-dom";
 function BlogPost({ post }) {
   const [likes, setLikes] = useState(0);
   const [liked, setLiked] = useState(false);
-  
-  const [comments, setComments] = useState([
-    { id: 1, text: "Great post!" },
-    { id: 2, text: "Thanks for sharing!" },
-  ]);
-  const [newComment, setNewComment] = useState("");
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -46,19 +40,8 @@ function BlogPost({ post }) {
       <div className="comments">
         <h3>Comments</h3>
         <ul>
-          {comments.map((c) => (
-            <li key={c.id}>{c.text}</li>
-          ))}
+          <p>{post.body?.slice(0, 100)}...</p>
         </ul>
-        <form onSubmit={handleSubmit}>
-          <input
-            type="text"
-            placeholder="Add a comment..."
-            value={newComment}
-            onChange={(e) => setNewComment(e.target.value)}
-          />
-          <button type="submit">Submit</button>
-        </form>
       </div>
     </div>
   );

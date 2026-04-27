@@ -1,14 +1,16 @@
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
+import { useContext } from "react";
+import { AuthContext } from "../context/AuthContext";
 
 function IndividualPostPage() {
   const { id } = useParams();
+  const { user: authUser } = useContext(AuthContext);
 
   const [post, setPost] = useState(null);
   const [user, setUser] = useState(null);
   const [comments, setComments] = useState([]);
 
-  const [name, setName] = useState("");
   const [commentText, setCommentText] = useState("");
 
   const [loading, setLoading] = useState(true);
@@ -50,11 +52,11 @@ function IndividualPostPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!name.trim() || !commentText.trim()) return;
+    if (!commentText.trim()) return;
 
     const newComment = {
       postId: id,
-      name,
+      name: authUser.username,
       body: commentText,
     };
 
@@ -74,7 +76,6 @@ function IndividualPostPage() {
 
       setComments([...comments, data]);
 
-      setName("");
       setCommentText("");
     } catch (err) {
       console.error("Failed to post comment");
@@ -109,24 +110,26 @@ function IndividualPostPage() {
         ))
       )}
 
-      <form onSubmit={handleSubmit} className="comment-form">
-        <input
-          type="text"
-          placeholder="Your name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          required
-        />
+      {authUser ? (
+        <form onSubmit={handleSubmit} className="comment-form">
+          <input
+            type="text"
+            value={authUser.username}
+            disabled
+          />
 
-        <textarea
-          placeholder="Your comment"
-          value={commentText}
-          onChange={(e) => setCommentText(e.target.value)}
-          required
-        />
+          <textarea
+            placeholder="Your comment"
+            value={commentText}
+            onChange={(e) => setCommentText(e.target.value)}
+            required
+          />
 
-        <button type="submit">Add Comment</button>
-      </form>
+          <button type="submit">Add Comment</button>
+        </form>
+      ) : (
+        <p>PLEASE LOG IN TO LEAVE A COMMENT!</p>
+      )}
     </div>
   );
 }

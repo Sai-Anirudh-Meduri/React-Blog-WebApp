@@ -14,8 +14,7 @@ function CommentForm({ onAddComment }) {
       name,
       text: comment,
     });
-
-    setName("");
+    
     setComment("");
   };
 

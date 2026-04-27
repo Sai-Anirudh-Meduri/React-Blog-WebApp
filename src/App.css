@@ -208,3 +208,18 @@ body.dark main {
   border-radius: 6px;
   cursor: pointer;
 }
+
+.login-container {
+  max-width: 400px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: #1c4871;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}

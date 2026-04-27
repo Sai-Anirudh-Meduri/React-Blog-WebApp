@@ -2,6 +2,7 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import BlogPostsPage from "./pages/BlogPostsPage";
 import ContactPage from "./pages/ContactPage";
+import Login from "./login/Login";
 import "./App.css";
 
 import { Routes, Route } from "react-router-dom";
@@ -16,6 +17,7 @@ function App() {
         <Route path="/" element={<BlogPostsPage />} />
         <Route path="/post/:id" element={<IndividualPostPage />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/login" element={<Login />} />
       </Routes>
 
       <Footer />
